@@ -1,7 +1,7 @@
 /* cyberdream extras for the Firefox interface (optional).
  *
- * A theme can only set colors. This file covers what it cannot: square
- * corners and a darker hover color for tabs.
+ * A theme can only set colors. This file covers what it cannot: the corner
+ * radius (--cd-radius) and a darker hover color for tabs.
  *
  * Copy to <profile>/chrome/cyberdream-chrome.css and put this line at the very
  * top of <profile>/chrome/userChrome.css:
@@ -10,25 +10,28 @@
 
 :root,
 :host {
+  /* Corner radius for the whole interface; 0px gives square corners. */
+  --cd-radius: 10px;
+
   /* Base radius scale. The circle step is left alone so radio buttons,
      toggles and avatars stay round. */
-  --border-radius-xsmall: 0px !important;
-  --border-radius-small: 0px !important;
-  --border-radius-medium: 0px !important;
-  --border-radius-large: 0px !important;
-  --border-radius-xlarge: 0px !important;
+  --border-radius-xsmall: var(--cd-radius) !important;
+  --border-radius-small: var(--cd-radius) !important;
+  --border-radius-medium: var(--cd-radius) !important;
+  --border-radius-large: var(--cd-radius) !important;
+  --border-radius-xlarge: var(--cd-radius) !important;
 
   /* Parts that set their own radius instead of using the scale. */
-  --button-border-radius: 0px !important;
-  --toolbarbutton-border-radius: 0px !important;
-  --tab-border-radius: 0px !important;
-  --urlbar-border-radius: 0px !important;
-  --urlbar-inner-border-radius: 0px !important;
-  --urlbarview-border-radius: 0px !important;
-  --popup-border-radius: 0px !important;
-  --panel-border-radius: 0px !important;
-  --panel-menuitem-border-radius: 0px !important;
-  --input-search-border-radius: 0px !important;
+  --button-border-radius: var(--cd-radius) !important;
+  --toolbarbutton-border-radius: var(--cd-radius) !important;
+  --tab-border-radius: var(--cd-radius) !important;
+  --urlbar-border-radius: var(--cd-radius) !important;
+  --urlbar-inner-border-radius: var(--cd-radius) !important;
+  --urlbarview-border-radius: var(--cd-radius) !important;
+  --popup-border-radius: var(--cd-radius) !important;
+  --panel-border-radius: var(--cd-radius) !important;
+  --panel-menuitem-border-radius: var(--cd-radius) !important;
+  --input-search-border-radius: var(--cd-radius) !important;
 
   /* Hovered tab: between the window color and the active tab. */
   --tab-background-color-hover: #1d1f21 !important;
@@ -36,5 +39,5 @@
 
 /* Corner where the page meets the toolbar and the sidebar. */
 #tabbrowser-tabpanels .browserContainer {
-  --content-area-start-radius: 0px !important;
+  --content-area-start-radius: var(--cd-radius) !important;
 }

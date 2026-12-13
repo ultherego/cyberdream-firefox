@@ -50,10 +50,13 @@ add-on ID before it can be installed from `about:addons`.
 A theme can only set colors. The `extras/` folder holds two stylesheets for
 what it cannot reach:
 
-- `cyberdream-chrome.css` – square corners in the interface (tabs, address
+- `cyberdream-chrome.css` – the corner radius of the interface (tabs, address
   bar, menus) and a darker hover color for tabs.
-- `cyberdream-content.css` – square corners on built-in pages such as the
-  settings.
+- `cyberdream-content.css` – the same corner radius on built-in pages such as
+  the settings.
+
+Both use `--cd-radius` (10px) from the top of the file; set it to `0px` for
+square corners.
 
 They are not part of the add-on. To use them:
 

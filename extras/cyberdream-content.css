@@ -1,6 +1,7 @@
 /* cyberdream extras for Firefox's built-in pages (optional).
  *
- * Square corners on about: pages such as settings and the add-ons manager.
+ * The corner radius (--cd-radius) on about: pages such as settings and the
+ * add-ons manager.
  * Websites are not affected.
  *
  * Copy to <profile>/chrome/cyberdream-content.css and put this line at the
@@ -11,18 +12,21 @@
 @-moz-document url-prefix("about:") {
   :root,
   :host {
-    --border-radius-xsmall: 0px !important;
-    --border-radius-small: 0px !important;
-    --border-radius-medium: 0px !important;
-    --border-radius-large: 0px !important;
-    --border-radius-xlarge: 0px !important;
+    /* Corner radius for the whole interface; 0px gives square corners. */
+    --cd-radius: 10px;
 
-    --button-border-radius: 0px !important;
-    --input-border-radius: 0px !important;
-    --input-search-border-radius: 0px !important;
-    --card-border-radius: 0px !important;
-    --popup-border-radius: 0px !important;
-    --panel-border-radius: 0px !important;
-    --panel-menuitem-border-radius: 0px !important;
+    --border-radius-xsmall: var(--cd-radius) !important;
+    --border-radius-small: var(--cd-radius) !important;
+    --border-radius-medium: var(--cd-radius) !important;
+    --border-radius-large: var(--cd-radius) !important;
+    --border-radius-xlarge: var(--cd-radius) !important;
+
+    --button-border-radius: var(--cd-radius) !important;
+    --input-border-radius: var(--cd-radius) !important;
+    --input-search-border-radius: var(--cd-radius) !important;
+    --card-border-radius: var(--cd-radius) !important;
+    --popup-border-radius: var(--cd-radius) !important;
+    --panel-border-radius: var(--cd-radius) !important;
+    --panel-menuitem-border-radius: var(--cd-radius) !important;
   }
 }
