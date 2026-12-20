@@ -47,16 +47,18 @@ add-on ID before it can be installed from `about:addons`.
 
 ## Optional extras
 
-A theme can only set colors. The `extras/` folder holds two stylesheets for
-what it cannot reach:
+A theme can only set colors. The `extras/` folder holds optional stylesheets
+for what it cannot reach:
 
 - `cyberdream-chrome.css` – the corner radius of the interface (tabs, address
   bar, menus) and a darker hover color for tabs.
 - `cyberdream-content.css` – the same corner radius on built-in pages such as
   the settings.
+- `cyberdream-glass.css` – translucent toolbars and vertical tab strip on
+  Linux/Wayland, with an opaque backdrop for webpages and video.
 
-Both use `--cd-radius` (10px) from the top of the file; set it to `0px` for
-square corners.
+The two corner-radius styles use `--cd-radius` (10px) from the top of the
+file. Set it to `0px` for square corners.
 
 They are not part of the add-on. To use them:
 
@@ -70,8 +72,38 @@ They are not part of the add-on. To use them:
    very top of `chrome/userContent.css`. Create the files if they do not exist.
 5. Restart Firefox.
 
-These stylesheets depend on Firefox internals and may need updating after a
-Firefox release. They were written against Firefox 160.
+The corner-radius styles were written against Firefox 160. The extras use
+Firefox internals and may need updating after a browser release.
+
+### Optional glass on Linux/Wayland
+
+1. Enable `toolkit.legacyUserProfileCustomizations.stylesheets` and
+   `widget.transparent-windows` in `about:config`.
+2. Copy `extras/cyberdream-glass.css` into the profile's `chrome` directory.
+   Add `@import url("cyberdream-glass.css");` to `chrome/userChrome.css` with
+   the other imports, before any style rules.
+3. Keep Firefox at full window opacity in your compositor. On Niri 26.04 or
+   newer, the following rule enables blur behind the translucent parts. Put it
+   after any general opacity or blur rules.
+
+   ```kdl
+   window-rule {
+       match app-id=r#"(?i)(^|\.)firefox$"#
+       opacity 1.0
+       draw-border-with-background false
+       background-effect {
+           blur true
+           xray false
+       }
+   }
+   ```
+
+4. Restart Firefox. Adjust `--cd-glass-tint` in the stylesheet to change how
+   much of the blurred background shows through.
+
+The glass stylesheet is designed for Firefox 162's interface. It applies to
+the browser chrome and leaves fullscreen windows to Firefox's default styles.
+The signed theme and the `userContent.css` extras can be used independently.
 
 ## Customizing
 

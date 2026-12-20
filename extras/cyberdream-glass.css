@@ -1,0 +1,26 @@
+/* Optional glass for Firefox's toolbars and vertical tab strip on Linux.
+ * Import from userChrome.css and enable widget.transparent-windows.
+ * The compositor supplies the blur. */
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  #main-window:not([inDOMFullscreen], [inFullscreen], [sizemode="fullscreen"], [mini-window]) {
+    --cd-glass-tint: rgb(22 24 26 / 80%);
+
+    appearance: none !important;
+    background: transparent !important;
+
+    /* Firefox paints its window-wide toolbox background on the body. */
+    & > body {
+      background: var(--cd-glass-tint) !important;
+    }
+
+    & :is(#navigator-toolbox, #navigator-toolbox .browser-toolbar, #browser) {
+      background: transparent !important;
+    }
+
+    /* Keep an opaque surface behind the rendered webpage and video. */
+    & #tabbrowser-tabpanels .browserContainer {
+      background-color: #16181a !important;
+    }
+  }
+}
